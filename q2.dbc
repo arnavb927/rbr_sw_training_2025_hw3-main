@@ -32,19 +32,32 @@ NS_ :
     SG_MUL_VAL_
 
 BS_: 
-BU_: 
-BO_ 1056 Vector__XXXMsg99: 0 Vector__XXX
-   SG_ NewSignal : 7|8@0+ (1,0) [0|1] "" Vector__XXX
+BU_: redbirdh3q2 
+BO_ 1056 Request_Message: 0 redbirdh3q2
+   SG_ Request_Byte : 7|8@0+ (1,0) [0|255] "" redbirdh3q2
+
+BO_ 1680 Analog_Response_Message: 0 redbirdh3q2
+   SG_ Analog_Reading : 7|16@0+ (1,0) [0|65535] "" redbirdh3q2
 
 BA_DEF_ BO_ "GenMsgBackgroundColor" STRING ;
 BA_DEF_ BO_ "GenMsgForegroundColor" STRING ;
 BA_DEF_ BO_ "matchingcriteria" INT 0 0;
 BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
 BA_ "GenMsgForegroundColor" BO_ 1056 "#ffffff";
-BA_ "GenMsgBackgroundColor" BO_ 1056 "#000000";
+BA_ "GenMsgBackgroundColor" BO_ 1056 "#004651";
+BA_ "GenMsgForegroundColor" BO_ 1680 "#000000";
+BA_ "GenMsgBackgroundColor" BO_ 1680 "#f7ffc7";
 BA_DEF_DEF_ "GenMsgBackgroundColor" "#1e1e1e";
 BA_DEF_DEF_ "GenMsgForegroundColor" "#ffffff";
 BA_DEF_DEF_ "matchingcriteria" 0;
-BA_DEF_DEF_ "filterlabeling" 1;
-CM_ BO_ 1056 "redbirdhw3";
-VAL_ 1056 NewSignal 0 "Zero!";
+BA_DEF_DEF_ "filterlabeling" 0;
+BA_DEF_DEF_ "matchingcriteria" 0;
+BA_DEF_DEF_ "filterlabeling" true;
+CM_ BU_ redbirdh3q2 "Default node if none specified";
+CM_ BO_ 1056 "Request";
+CM_ BO_ 1680 "Response with Analog Dial Reading";
+VAL_ 1056 Request_Byte 105 "Request_Sent" 0 "Zero!";
